@@ -1,75 +1,47 @@
----
-# 🎭 Multimodal Emotion Classifier (Text + Face)
+# Multimodal emotion classification
 
-This app detects emotions from both:
-- 📝 Text using a fine-tuned BERT model
-- 😃 Facial expressions using DeepFace
+An exploratory Gradio application demonstrating two independent emotion classifiers: fine-tuned BERT for text and DeepFace for facial-expression images. The interface displays each prediction separately and visualizes facial-expression scores.
 
----
+[Demo on Hugging Face Spaces](https://huggingface.co/spaces/sshweta13/Multimodal_Emotion_Classifier) · [BERT training project](https://github.com/sshweta13/Bert-Emotion-Training) · [Portfolio](https://shwetasingh.dev)
 
-## 🌐 Try it Live  
-👉 [Launch on Hugging Face Spaces](https://huggingface.co/spaces/sshweta13/Multimodal_Emotion_Classifier)
+## What it demonstrates
 
----
+- Text tokenization and inference with a fine-tuned BERT checkpoint.
+- Facial-expression classification with DeepFace.
+- A Gradio interface for text and camera/image inputs with a facial-score chart.
 
-## 🧪 How to Run Locally
+This is an educational prototype, not a clinically validated emotion detector or a fused multimodal model. Scores are model outputs, not evidence of a person's internal emotional state.
 
-1. Place your `BERT_ft_epoch1.model` in this folder  
-2. (Optional) Create and activate a virtual environment  
-3. Install dependencies:
+## Repository structure
+
+| File | Purpose |
+|---|---|
+| `app.py` | Model loading, individual inference functions and Gradio interface |
+| `requirements.txt` | Original dependency list |
+| `assets/demo.png` | Example interface screenshot |
+
+## Local setup
+
+Use an isolated Python environment with versions compatible with the original requirements. Obtain a trusted compatible BERT checkpoint, confirm its class-index mapping matches the app, and place it beside `app.py` as `BERT_ft_epoch1.model`. Do not load untrusted checkpoints.
 
 ```bash
-pip install -r requirements.txt
-```
-
-4. Run the app:
-
-```
+python -m venv .venv
+# Activate this environment for your operating system.
+python -m pip install -r requirements.txt
 python app.py
 ```
 
-Then open the link shown in terminal (usually http://127.0.0.1:7860)
+Open the local URL Gradio prints. The original dependency versions may require updates for newer environments; the app has not been revalidated against every current library version.
 
-You can type a message **and** use your webcam for a combined emotion prediction!
+## Example interface
 
-## Features
-- Dual-mode emotion detection: text + facial expression
-- Simple Gradio interface
-- Fine-tuned BERT model for text
-- DeepFace for facial emotion recognition
-- WebCam support in-browser
+![Example Gradio interface](assets/demo.png)
 
+## Limitations and next steps
 
-## Requirements
+- Validate the training checkpoint's label mapping before deployment.
+- Evaluate per-class precision, recall and confusion matrices instead of assuming confidence represents accuracy.
+- Review face detection, temporary-image cleanup and consenting camera use before any production deployment.
+- Keep text and facial predictions distinct unless an explicitly evaluated fusion method is introduced.
 
-Listed in `requirements.txt`:
-- Gradio 4.44.1  
-- Transformers  
-- DeepFace  
-- TensorFlow 2.12.0  
-- Torch  
-- OpenCV  
-- tf-keras
-
-## 📸 Screenshot
-
-![App Demo](assets/demo.png)
-
-**Live Demo Example:**  
-The app successfully identifies both text sentiment and facial emotion.  
-In this example:
-- **Text input**: “Feeling truly grateful today — energized and ready to take on whatever comes my way!”
-- **Facial expression**: Detected as **Happy** with 99.99% confidence.
-- The app provides contextual tips:  
-  💡 *“Celebrate your wins!”*
-
-🔍 This showcases the app’s ability to process **natural language** and **visual emotion cues** together for a more accurate and human-centric mood analysis.
-
-✨ Built using **BERT**, **DeepFace**, and **Gradio**, the app is mobile-ready and designed for real-time interaction.
-
-
-## Future Plans
-- iOS app with camera integration  
-- Cloud API for mobile use  
-- Mood-based tips & affirmations  
-- Emotion history tracking (opt-in)
+See my [professional portfolio](https://shwetasingh.dev) for research and analytics projects.
